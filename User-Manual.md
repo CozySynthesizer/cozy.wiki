@@ -2,8 +2,8 @@
 
 A Cozy specification contains three parts:
  1. `state` declarations declare the private state of the data structure.
- 2. `query` methods retrieve some information about the private state.
- 3. `op` methods alter the private state.
+ 2. `query` methods retrieve some information about the private state.  Each body is a single expression.
+ 3. `op` methods alter the private state.  Each body is a list of statements.
 
 Here is an example:
 
@@ -43,8 +43,9 @@ as templates.
 
 ## Grammar of Specifications
 
-A more complete description of the grammar is the parser itself
-([`cozy/parse.py`](cozy/parse.py)).
+If this section of the user manual is not adequate to your needs,
+you can see the implementation of the
+[parser](https://github.com/CozySynthesizer/cozy/blob/master/cozy/parse.py).
 
 ### Supported Types
 
@@ -57,17 +58,25 @@ A more complete description of the grammar is the parser itself
  - `Set<T>`, `Bag<T>`: sets and multisets, respectively
  - `enum {case1, case2, ...}`: enumerations
 
-### Query Methods
+### Expressions
+
+The body of a query method is an expression.
 
 Expressions may contain:
 
- - Boolean operators (`and`, `or`, `not`)
- - Linear arithmetic (`+`, `-`)
- - Ternary expressions (`cond ? x : y`)
- - List comprehensions (`[expr | x <- xs, y <- ys, predicate]`)
+ - Literals (`true`, `false`, `42`, `3.14`, `"Hello, world"`)
+ - Relations (`==`, `!=`, `<`, `>`, `<=`, `>=`)
+ - Boolean operators (`and`, `or`, `not`, `=>`)
+ - Linear arithmetic (`+`, `-`, unary `-`; `*` with a constant)
+ - Conditional expressions (`cond ? x : y`)
  - Field access (`tuple.0` to read the first element of a tuple, `record.field`
    to read a field of a record)
+ - Type constructors (`(expr, expr, ...)`, `{f1 : expr, f2 : expr, ...}`, `[expr]`)
+ - List comprehensions (`[expr | x <- xs, y <- ys, predicate]`)
  - Set union (`xs + ys`) and difference (`xs - ys`)
+ - Array access and slicing (`expr[expr]`, `expr[expr:expr]`, `expr[expr:]`, `expr[:expr]`)
+ - Local variable binding (`let { var = expr } in expr`)
+ - Function calls (`expr(expr, ...)`)
 
 Cozy supports many useful reduction operations on collections as well:
 
@@ -90,7 +99,12 @@ Cozy supports many useful reduction operations on collections as well:
  - Find the smallest or largest element (`min xs` or `max xs`, respectively)
  - Find an element that minimizes or maximizes a function (`argmin {\user -> user.signupDate} users` or `argmax ...`)
 
-### Update Methods
+Cozy does not support parenthesization to override its precedence rules; `(exp)` is a one-element tuple.
+
+
+### Statements (updates)
+
+The body of an update method is a list of statements.
 
 For all types of state, assignment is allowed: `x = new_value;`.
 
