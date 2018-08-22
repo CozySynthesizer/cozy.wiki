@@ -64,7 +64,7 @@ The body of a query method is an expression.
 
 Expressions may contain:
 
- - Literals (`true`, `false`, `42`, `3.14`, `"Hello, world"`)
+ - Literals (`true`, `false`, `42`, `3.14f`, `"Hello, world"`)
  - Relations (`==`, `!=`, `<`, `>`, `<=`, `>=`)
  - Boolean operators (`and`, `or`, `not`, `=>`)
  - Linear arithmetic (`+`, `-`, unary `-`; `*` with a constant)
