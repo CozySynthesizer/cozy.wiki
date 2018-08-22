@@ -97,7 +97,7 @@ Cozy supports many useful reduction operations on collections as well:
  - Determine whether an element is in a collection (`e in xs`, equivalent to
    `exists [x | x <- xs, x == e]`)
  - Find the smallest or largest element (`min xs` or `max xs`, respectively)
- - Find an element that minimizes or maximizes a function (`argmin {\user -> user.signupDate} users` or `argmax ...`)
+ - Find an element that minimizes or maximizes a function (`argmin {user -> user.signupDate} users` or `argmax ...`)
 
 Cozy does not support parenthesization to override its precedence rules; `(exp)` is a one-element tuple.
 
