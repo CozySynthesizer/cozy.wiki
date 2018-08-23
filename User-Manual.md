@@ -56,6 +56,7 @@ you can see the implementation of the
  - `(T1, T2, ...)`: tuples, e.g. `(Int, Int)` is a pair of ints
  - `{f1 : T1, f2 : T2, ...}`: records
  - `Set<T>`, `Bag<T>`: sets and multisets, respectively
+ - `List<T>`: lists of elements
  - `enum {case1, case2, ...}`: enumerations
 
 ### Expressions
@@ -74,7 +75,8 @@ Expressions may contain:
  - Type constructors (`(expr, expr, ...)`, `{f1 : expr, f2 : expr, ...}`, `[expr]`)
  - List comprehensions (`[expr | x <- xs, y <- ys, predicate]`)
  - Set union (`xs + ys`) and difference (`xs - ys`)
- - Array access and slicing (`expr[expr]`, `expr[expr:expr]`, `expr[expr:]`, `expr[:expr]`)
+ - List reversal (`reversed xs`)
+ - List access and slicing (`expr[expr]`, `expr[expr:expr]`, `expr[expr:]`, `expr[:expr]`)
  - Local variable binding (`let { var = expr } in expr`)
  - Function calls (`expr(expr, ...)`)
 
