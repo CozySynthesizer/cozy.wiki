@@ -1,3 +1,25 @@
+## Getting Started
+
+Before using Cozy you need to acquire the source code and install Cozy's dependencies:
+
+    $ git clone git@github.com:CozySynthesizer/cozy.git
+    $ cd cozy
+    $ pip3 install -r requirements.txt
+
+If that succeeds, you can run Cozy.  (If it does not, consult the wiki page on [troubleshooting](Troubleshooting-setup-and-installation).)  Cozy is a command-line tool.  Use the `--help` flag to show usage information and list all command-line options:
+
+    $ python3 -m cozy --help
+
+The most basic possible usage to synthesize, for instance, a Java implementation of the `basic.ds` file would be:
+
+    $ python3 -m cozy examples/basic.ds --java Basic.java
+
+OPTIONAL: If you want to install the global `cozy` executable on your system, run
+
+    $ pip3 install .
+
+Note that the previous command will also install the libraries listed in `requirements.txt` if you have not done that already.
+
 ## Cozy Specifications
 
 A Cozy specification contains three parts:
