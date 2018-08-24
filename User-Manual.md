@@ -55,7 +55,7 @@ you can see the implementation of the
  - `String`: strings
  - `(T1, T2, ...)`: tuples, e.g. `(Int, Int)` is a pair of ints
  - `{f1 : T1, f2 : T2, ...}`: records
- - `Set<T>`, `Bag<T>`: sets and multisets, respectively
+ - `Set<T>`, `Bag<T>`: sets and multisets
  - `List<T>`: lists of elements
  - `enum {case1, case2, ...}`: enumerations
 
@@ -65,22 +65,24 @@ The body of a query method is an expression.
 
 Expressions may contain:
 
+ - Variables
  - Literals (`true`, `false`, `42`, `3.14f`, `"Hello, world"`)
- - Relations (`==`, `!=`, `<`, `>`, `<=`, `>=`)
+ - Relations (`==`, `!=`, `<`, `<=`, `>`, `>=`)
  - Boolean operators (`and`, `or`, `not`, `=>`)
- - Linear arithmetic (`+`, `-`, unary `-`; `*` with a constant)
+ - Linear arithmetic (`+`, `-`, unary `-`, `*` with a constant, `/` with a constant)
  - Conditional expressions (`cond ? x : y`)
  - Field access (`tuple.0` to read the first element of a tuple, `record.field`
    to read a field of a record)
  - Type constructors (`(expr, expr, ...)`, `{f1 : expr, f2 : expr, ...}`, `[expr]`)
+   Cozy does not support one-element tuples; `(exp)` is equivalent to `exp`.
  - List comprehensions (`[expr | x <- xs, y <- ys, predicate]`)
+ - List access and slicing (`expr[expr]`, `expr[expr:expr]`, `expr[expr:]`, `expr[:expr]`)
  - Set union (`xs + ys`) and difference (`xs - ys`)
  - List reversal (`reversed xs`)
- - List access and slicing (`expr[expr]`, `expr[expr:expr]`, `expr[expr:]`, `expr[:expr]`)
  - Local variable binding (`let { var = expr } in expr`)
  - Function calls (`expr(expr, ...)`)
 
-Cozy supports many useful reduction operations on collections as well:
+Cozy supports many useful reduction operations on collections:
 
  - Sum (`sum xs`)
  - Length (`len xs`, equivalent to `sum [1 | x <- xs]`)
@@ -99,10 +101,11 @@ Cozy supports many useful reduction operations on collections as well:
  - Determine whether an element is in a collection (`e in xs`, equivalent to
    `exists [x | x <- xs, x == e]`)
  - Find the smallest or largest element (`min xs` or `max xs`, respectively)
- - Find an element that minimizes or maximizes a function (`argmin {user -> user.signupDate} users` or `argmax ...`)
+ - Find an element that minimizes or maximizes a function (`argmin lambda expr` or `argmax lambda expr`)
 
-Cozy does not support one-element tuples; `(exp)` is equivalent to `exp`.
+A lambda expression has the following form:
 
+TODO
 
 ### Statements (updates)
 
@@ -164,8 +167,7 @@ means it is up to you, the developer, to ensure that your assumptions are
 correct!
 
 In this example, the query `isempty` will always return false under the given
-assumption. Cozy can exploit this fact to produce the trivial, obvious
-implementation.
+assumption. Cozy can exploit this fact to produce the implementation `false`.
 
     MyDataStructure:
         state ints : Bag<Int>
@@ -178,7 +180,7 @@ implementation.
 
 ### Invariants
 
-Invariants are properties of the data structure state that will always be true.
+An invariant is a property of the data structure state that is always true.
 Cozy _does_ check invariants by ensuring that (1) they hold in the initial
 state when all collections are empty and (2) every update operation preserves
 them.
@@ -225,8 +227,8 @@ a particular Java package:
 
 #### Externally-Defined Types
 
-To use a type that is not synthesized by Cozy -- that is, a type defined in
-your program or in a library -- you can use `Native "TypeName"`. At code
+To use a type that is not synthesized by Cozy &mdash; that is, a type defined in
+your program or in a library &mdash; you can use `Native "TypeName"`. At code
 generation time, Cozy will simply insert the text `TypeName` wherever that type
 is used. For instance:
 
