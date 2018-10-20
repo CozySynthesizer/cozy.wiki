@@ -15,6 +15,36 @@ The `cozy/codegen` folder implements source code generation for C++ and Java.
 
 ---
 
+## Using pre-commit hooks
+
+A [pre-commit hook](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks) is a script that runs when you run `git commit`.  The commit aborts if the script fails.  This pre-commit hook runs a linter and all the unit tests:
+
+```
+$ cat .git/hooks/pre-commit
+#!/bin/bash
+./lint.sh && python3 -m unittest -fb tests/*.py
+
+$ cat lint.sh 
+#!/bin/bash
+cd "$(dirname "$0")"
+
+if [[ "$1" == "" ]]; then
+    ARGS="$(find cozy tests -name '*.py' -not -name 'parsetab.py')"
+else
+    ARGS="$@"
+fi
+
+# http://flake8.pycqa.org/en/latest/user/error-codes.html
+# https://pycodestyle.readthedocs.io/en/latest/intro.html#error-codes
+echo "Running flake8..."
+exec flake8 \
+    $(fgrep -- '--select' .travis.yml) \
+    $ARGS
+echo "Done!"
+```
+
+---
+
 ## Equality in Cozy
 
 There are multiple notions of "equality" between values and between expressions in Cozy. They are documented in [`value_types.py`](https://github.com/CozySynthesizer/cozy/blob/c82f58eefa6368890f96506529f40727bfbf97c6/cozy/value_types.py#L137).
