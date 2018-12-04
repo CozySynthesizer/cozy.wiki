@@ -127,7 +127,7 @@ Cozy supports many useful reduction operations on collections:
 
 A lambda expression has the following form:
 
-TODO
+`{x -> e}`, `x` can be free variable in `e`.
 
 ### Statements (updates)
 
