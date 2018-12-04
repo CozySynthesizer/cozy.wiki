@@ -222,9 +222,13 @@ For instance:
             assume i > 0;
             ints.add(i);
 
-### Handles
+### Handles (very experimental)
 
-(TODO: this is very complicated!)
+Handle is similar to pointer in C semantics. It is used to support in-place mutation of a structure's sub-field.
+
+One complete example is https://github.com/CozySynthesizer/cozy/blob/master/examples/openfire-roster.ds.
+
+However, note that you are not supposed to mutate directly with returned references outside the generated code. The invariants about these pointers are managed by the generated code.
 
 ### Integration with Existing Code
 
