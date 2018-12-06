@@ -1,3 +1,8 @@
+## General Tips
+
+- Use virtualenv to manage your project
+- PyCharm is a good choice for developing and debugging Cozy
+
 ## Tests
 
 The `tests` folder contains tests written with Python's
