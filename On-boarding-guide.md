@@ -10,5 +10,5 @@ Welcome to join Cozy project! To get started, please follow the following task i
         - https://github.com/CozySynthesizer/cozy/issues/23
     2. Try to run cozy on https://github.com/CozySynthesizer/cozy/blob/master/examples/lsort.ds, tweak the spec code (`.ds`) and answer questions:
         - What is `Bag`?
-        - Can `Int` be in `Bag`
+        - Can `Int` be in `Bag`?
         - What is different in the synthesized Java code if use of `sorted` is removed from the spec? Why?
