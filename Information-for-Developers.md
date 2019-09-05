@@ -2,6 +2,11 @@
 
 - Use virtualenv to manage your project
 - PyCharm is a good choice for developing and debugging Cozy
+    * Set breakpoint: conditional or not
+    * Sometimes failed assertions / exception might not be caught, move the code a bit and place a manual breakpoint
+    * Watcher is awesome
+    * Stepping is more reliable
+    * Find usage
 
 ## Tests
 
