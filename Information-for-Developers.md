@@ -1,7 +1,7 @@
 ## General Tips
 
-- Use virtualenv to manage your project
-- PyCharm is a good choice for developing and debugging Cozy
+- Use [virtualenv](https://virtualenv.pypa.io/en/stable/userguide/#usage) to keep Cozy and its dependencies isolated from the rest of your system.
+- PyCharm is a good choice for developing and debugging Cozy.  It has many useful features:
     * Set breakpoint: conditional or not
     * Sometimes failed assertions / exception might not be caught, move the code a bit and place a manual breakpoint
     * Watcher is awesome
@@ -21,6 +21,8 @@ tests.)
 
 ## Code Organization
 
+The `cozy/synthesis` folder contains the core synthesis algorithm and some useful additions.
+
 The `cozy/codegen` folder implements source code generation for C++ and Java.
 
 ---
@@ -31,6 +33,7 @@ A [pre-commit hook](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks) is
 
 ```
 $ cat .git/hooks/pre-commit
+
 #!/bin/bash
 ./lint.sh && python3 -m unittest -fb tests/*.py
 
@@ -72,4 +75,4 @@ e1 | e2 | syntactically equal? | alpha equivalent? | semantically equal?
 `argmin {x -> -x} list` | `max list` | no | no | yes
 `x` | `y` | no | no | no
 
-In Python, `==` on [`Exp`](https://github.com/CozySynthesizer/cozy/blob/75c5027e66142bfdd934de483932bc567df64760/cozy/syntax.py#L74) objects implements syntactic equality (but ignores type information). [`alpha_equivalent`](https://github.com/CozySynthesizer/cozy/blob/75c5027e66142bfdd934de483932bc567df64760/cozy/syntax_tools.py#L1226) tests for alpha equivalence (but also ignores type information). [`valid`](https://github.com/CozySynthesizer/cozy/blob/75c5027e66142bfdd934de483932bc567df64760/cozy/solver.py#L1270) can be used as a partial decision procedure for semantic equality (the task is undecidable, unfortunately). Usually this is written `valid(EDeepEq(e1, e2))`. For expressions with non-collection types, `valid(EEq(e1, e2))` accomplishes the same thing.
+In the Cozy Python code, `==` on [`Exp`](https://github.com/CozySynthesizer/cozy/blob/75c5027e66142bfdd934de483932bc567df64760/cozy/syntax.py#L74) objects implements syntactic equality (but ignores type information). [`alpha_equivalent`](https://github.com/CozySynthesizer/cozy/blob/75c5027e66142bfdd934de483932bc567df64760/cozy/syntax_tools.py#L1226) tests for alpha equivalence (but also ignores type information). [`valid`](https://github.com/CozySynthesizer/cozy/blob/75c5027e66142bfdd934de483932bc567df64760/cozy/solver.py#L1270) can be used as a partial decision procedure for semantic equality (the task is undecidable, unfortunately). Usually this is written `valid(EDeepEq(e1, e2))`. For expressions with non-collection types, `valid(EEq(e1, e2))` accomplishes the same thing.
