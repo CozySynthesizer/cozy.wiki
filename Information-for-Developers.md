@@ -76,3 +76,9 @@ e1 | e2 | syntactically equal? | alpha equivalent? | semantically equal?
 `x` | `y` | no | no | no
 
 In the Cozy Python code, `==` on [`Exp`](https://github.com/CozySynthesizer/cozy/blob/75c5027e66142bfdd934de483932bc567df64760/cozy/syntax.py#L74) objects implements syntactic equality (but ignores type information). [`alpha_equivalent`](https://github.com/CozySynthesizer/cozy/blob/75c5027e66142bfdd934de483932bc567df64760/cozy/syntax_tools.py#L1226) tests for alpha equivalence (but also ignores type information). [`valid`](https://github.com/CozySynthesizer/cozy/blob/75c5027e66142bfdd934de483932bc567df64760/cozy/solver.py#L1270) can be used as a partial decision procedure for semantic equality (the task is undecidable, unfortunately). Usually this is written `valid(EDeepEq(e1, e2))`. For expressions with non-collection types, `valid(EEq(e1, e2))` accomplishes the same thing.
+
+## Synthesized code is not optimal
+
+1. Locate the root cause for non-optimality: which individual program construct in spec leads to inefficient code? This is difficult to answer by deduction.  The best way to find this out is through experiments: have a hypothesis about which part might be problematic, simplify all other parts in your spec to single it out. Test the performance or simply stare at the (much shorter) generated code.
+2. Manually figure out how this minimal case *is supposed* to be synthesized efficiently. Try to extract some general rules or generic path of search.
+3. Hook into Cozy in a debugger. See how it deal with relevant expressions in practice.
