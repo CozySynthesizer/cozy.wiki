@@ -1,7 +1,7 @@
 ## General Tips
 
 - Use [virtualenv](https://virtualenv.pypa.io/en/stable/userguide/#usage) to keep Cozy and its dependencies isolated from the rest of your system.
-- PyCharm is a good choice for developing and debugging Cozy.  It has many useful features:
+- [PyCharm](https://www.jetbrains.com/pycharm/) is a good choice for developing and debugging.  It has many useful features:
     * Set breakpoint: conditional or not
     * Sometimes failed assertions / exception might not be caught, move the code a bit and place a manual breakpoint
     * Watcher is awesome
