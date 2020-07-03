@@ -5,3 +5,5 @@ This page is intended to help when installing Cozy or its dependencies with `pip
 ---
 
  - If you get an error "cannot find -lxml2", then install `libxml2-dev`; for example, on Ubuntu run `sudo apt-get install libxml2-dev`.
+ - igraph has binary distributions for many platforms, but for some users it might have to build itself from source (which it does during the `pip install` step of the Cozy setup instructions). For instance, there are no binary distributions for ARM CPUs.  If it needs to build from source, you'll need lots of dependencies:
+   - `python3-dev`, `libtool`, `bison`, `gcc`, and probably others
