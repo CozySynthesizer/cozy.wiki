@@ -60,7 +60,7 @@ echo "Done!"
 
 ## Equality in Cozy
 
-There are multiple notions of "equality" between values and between expressions in Cozy. They are documented in [`value_types.py`](https://github.com/CozySynthesizer/cozy/blob/c82f58eefa6368890f96506529f40727bfbf97c6/cozy/value_types.py#L137).
+There are multiple notions of "equality" between values and between expressions in Cozy. Value equality is documented in [`value_types.py`](https://github.com/CozySynthesizer/cozy/blob/c82f58eefa6368890f96506529f40727bfbf97c6/cozy/value_types.py#L137).
 
 Expressions have three different kinds of equality: [syntactic equality](https://en.wikipedia.org/wiki/Computer_algebra#Equality), [alpha equivalence](https://en.wikipedia.org/wiki/Lambda_calculus#Alpha_equivalence), and semantic equality.
 
